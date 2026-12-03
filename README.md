@@ -259,11 +259,11 @@ The prototype uses synthetic employee information.
 
 ### Repository navigation
 
-- `screenshots/` — dataset, workflow and dashboard images.
-- `workflows/` — intended location for reviewed n8n exports and import instructions, if published.
-- `README.md` — project documentation.
+- [`screenshots/`](screenshots/) — Dataset, workflow and dashboard screenshots.
+- `workflows/` — n8n workflow exports and import instructions, where published.
+- [`README.md`](README.md) — Complete project documentation.
 
-The original team project website was created using Google Stitch and Google AI Studio. Its URL and the original team GitHub repository URL are not yet supplied.
+The original team project website was created using Google Stitch and Google AI Studio.
 
 External resources may require team permission.
 
