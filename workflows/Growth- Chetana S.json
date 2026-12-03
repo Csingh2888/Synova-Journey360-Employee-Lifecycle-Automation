@@ -1,0 +1,1187 @@
+{
+  "name": "Growth- Chetana S",
+  "nodes": [
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1L6Q-QWCFhgtn_BgKGSOecCiXQlM1ZEe7oc40Z4fBKTg",
+          "mode": "list",
+          "cachedResultName": "Employee_LifeCycle_Original (Data)",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1L6Q-QWCFhgtn_BgKGSOecCiXQlM1ZEe7oc40Z4fBKTg/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 951322975,
+          "mode": "list",
+          "cachedResultName": "Growth",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1L6Q-QWCFhgtn_BgKGSOecCiXQlM1ZEe7oc40Z4fBKTg/edit#gid=951322975"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        256,
+        368
+      ],
+      "id": "fecd9fca-180f-4802-b425-8e2d7462c861",
+      "name": "Read Growth Data",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "ErwsASc19Bznx07k",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "52e534e7-ed90-4f01-8f54-d63f4ddb6b3f",
+              "leftValue": "={{ $json['Mentor'] }}",
+              "rightValue": "To be assigned",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.4,
+      "position": [
+        496,
+        304
+      ],
+      "id": "29e27d64-6eaa-4855-8e7b-e2986511deef",
+      "name": "Find Missing Mentors"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1L6Q-QWCFhgtn_BgKGSOecCiXQlM1ZEe7oc40Z4fBKTg",
+          "mode": "list",
+          "cachedResultName": "Employee_LifeCycle_Original (Data)",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1L6Q-QWCFhgtn_BgKGSOecCiXQlM1ZEe7oc40Z4fBKTg/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 670001494,
+          "mode": "list",
+          "cachedResultName": "Employee_Master",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1L6Q-QWCFhgtn_BgKGSOecCiXQlM1ZEe7oc40Z4fBKTg/edit#gid=670001494"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        176,
+        144
+      ],
+      "id": "0233d21b-ab50-469a-a91e-3569e3fcbb2c",
+      "name": "Read Employee Master",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "ErwsASc19Bznx07k",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "fieldsToMatchString": "Employee ID",
+        "joinMode": "enrichInput2",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        720,
+        288
+      ],
+      "id": "6c2ab937-8890-4015-a572-809207095990",
+      "name": "Add Employee Details"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "7c90329f-8c0b-409d-a9f4-ab8fc078f3e9",
+              "leftValue": "={{ $json['Employment Status'] }}",
+              "rightValue": "Active",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.4,
+      "position": [
+        928,
+        288
+      ],
+      "id": "e5f894a6-e2c3-4781-82a6-13d00edfa752",
+      "name": "Active Employees Needing Mentors"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a7dda162-7939-4a3d-baf7-6af5b5bb5898",
+              "name": "Run ID",
+              "value": "={{ $execution.id }}",
+              "type": "string"
+            },
+            {
+              "id": "e19dd95b-3c1b-4aef-88b5-9856f42165ac",
+              "name": "Signal ID",
+              "value": "={{ $execution.id + ':Grow:' + $json['Employee ID'] + ':MentorPending' }}",
+              "type": "string"
+            },
+            {
+              "id": "157f5a41-8716-475d-8ef4-5967cccf2c2c",
+              "name": "Stage",
+              "value": "Grow",
+              "type": "string"
+            },
+            {
+              "id": "dce150c8-9ba6-4552-b18c-d9ea621d958e",
+              "name": "Employee ID",
+              "value": "={{ $json['Employee ID'] }}",
+              "type": "string"
+            },
+            {
+              "id": "8e2d041e-8f06-4645-88fd-8dea10fa4a2b",
+              "name": "Signal Type",
+              "value": "Mentor Assignment Pending",
+              "type": "string"
+            },
+            {
+              "id": "b8635d81-01ea-48bb-9863-119c71f277d1",
+              "name": "Evidence",
+              "value": "={{ $json['Full Name'] + ' has no assigned mentor. Career aspiration: ' + $json['Career Aspiration'] + '. Manager: ' + $json['Manager Name'] + '. Next career discussion: ' + $json['Next Career Discussion Date'] }}",
+              "type": "string"
+            },
+            {
+              "id": "bf5db7da-6efc-429f-88af-1de8b2624efe",
+              "name": "Source Tab",
+              "value": "Growth",
+              "type": "string"
+            },
+            {
+              "id": "3315330a-7532-4d5a-9db8-fec5e3da90a1",
+              "name": "Logged At",
+              "value": "={{ $now.toISO() }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        1120,
+        288
+      ],
+      "id": "2c4b9da5-df71-40ac-b286-cc015ff626ca",
+      "name": "Prepare Grow Signals"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1L6Q-QWCFhgtn_BgKGSOecCiXQlM1ZEe7oc40Z4fBKTg",
+          "mode": "list",
+          "cachedResultName": "Employee_LifeCycle_Original (Data)",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1L6Q-QWCFhgtn_BgKGSOecCiXQlM1ZEe7oc40Z4fBKTg/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1690272347,
+          "mode": "list",
+          "cachedResultName": "Signals_Log",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1L6Q-QWCFhgtn_BgKGSOecCiXQlM1ZEe7oc40Z4fBKTg/edit#gid=1690272347"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Run ID",
+              "displayName": "Run ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Signal ID",
+              "displayName": "Signal ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Stage",
+              "displayName": "Stage",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Employee ID",
+              "displayName": "Employee ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Signal Type",
+              "displayName": "Signal Type",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Evidence",
+              "displayName": "Evidence",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Source Tab",
+              "displayName": "Source Tab",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Logged At",
+              "displayName": "Logged At",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1296,
+        288
+      ],
+      "id": "ff61513e-e2db-410c-b0e3-c8755bc1a04d",
+      "name": "Write Grow Signals",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "ErwsASc19Bznx07k",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "aa0261f2-1520-415d-96cd-f9ebf936c9c9",
+              "leftValue": "={{ (() => {\n  const date = DateTime.fromFormat(\n    String($json['Next Career Discussion Date'] ?? '').trim(),\n    'dd-MMM-yyyy',\n    { locale: 'en', zone: 'Asia/Kolkata' }\n  );\n  const today = $now.setZone('Asia/Kolkata').startOf('day');\n  return date.isValid &&\n    date >= today &&\n    date < today.plus({ days: 8 });\n})() }}",
+              "rightValue": "\tis true",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.4,
+      "position": [
+        512,
+        464
+      ],
+      "id": "47fe4255-1ab8-4d67-b2e9-89a237761ff0",
+      "name": "Career Discussions Due Soon"
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "fieldsToMatchString": "Employee ID",
+        "joinMode": "enrichInput2",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        736,
+        448
+      ],
+      "id": "83e0ea32-0a29-479e-959a-f24ff28684b1",
+      "name": "Add Career Discussion Employee Details"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "3a28ab87-6178-4c67-9490-20788c5777cb",
+              "leftValue": "={{ $json['Employment Status'] }}",
+              "rightValue": "Active",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.4,
+      "position": [
+        944,
+        448
+      ],
+      "id": "26c71f0f-dbe9-4659-bf4a-e1e0e8bd4ee2",
+      "name": "Active Employees with Upcoming Discussions→ Kept"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1L6Q-QWCFhgtn_BgKGSOecCiXQlM1ZEe7oc40Z4fBKTg",
+          "mode": "list",
+          "cachedResultName": "Employee_LifeCycle_Original (Data)",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1L6Q-QWCFhgtn_BgKGSOecCiXQlM1ZEe7oc40Z4fBKTg/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1690272347,
+          "mode": "list",
+          "cachedResultName": "Signals_Log",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1L6Q-QWCFhgtn_BgKGSOecCiXQlM1ZEe7oc40Z4fBKTg/edit#gid=1690272347"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Run ID",
+              "displayName": "Run ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Signal ID",
+              "displayName": "Signal ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Stage",
+              "displayName": "Stage",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Employee ID",
+              "displayName": "Employee ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Signal Type",
+              "displayName": "Signal Type",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Evidence",
+              "displayName": "Evidence",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Source Tab",
+              "displayName": "Source Tab",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Logged At",
+              "displayName": "Logged At",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1312,
+        448
+      ],
+      "id": "f4de90d9-6587-4b02-8e6b-95cd8fc5f595",
+      "name": "Prepare Career Discussion Signals1",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "ErwsASc19Bznx07k",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "093843f8-07e5-4a4b-bbbc-ac110e635fe7",
+              "leftValue": "={{ $json['Succession Criticality'] }}",
+              "rightValue": "High",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            },
+            {
+              "id": "11d2ca09-ed94-4718-85a0-a99e1ee280d2",
+              "leftValue": "={{ $json['Successor Identified'] }}",
+              "rightValue": "In Review",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.4,
+      "position": [
+        528,
+        672
+      ],
+      "id": "74f571eb-b051-4e9a-85cf-d756702983cf",
+      "name": "Find Succession Gaps"
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "fieldsToMatchString": "Employee ID",
+        "joinMode": "enrichInput2",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        752,
+        656
+      ],
+      "id": "20000fcc-fc5f-4984-bc90-2dd3a59022a6",
+      "name": "Add Succession Employee Details"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "eaee7807-37c2-4513-a8ea-8577a380b4df",
+              "leftValue": "={{ $json['Employment Status'] }}",
+              "rightValue": "Active",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.4,
+      "position": [
+        960,
+        656
+      ],
+      "id": "61037325-7ee7-4295-9ecb-90cfc2f30f48",
+      "name": "Active Employees with Succession Gaps"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "3d30d9a8-0b1c-4aa5-9df1-3934ef27ba31",
+              "name": "Run ID",
+              "value": "={{ $execution.id }}",
+              "type": "string"
+            },
+            {
+              "id": "53e8d394-7072-4ac5-afdb-e6e179824329",
+              "name": "Signal ID",
+              "value": "={{ $execution.id + ':Grow:' + $json['Employee ID'] + ':SuccessionReviewPending' }}",
+              "type": "string"
+            },
+            {
+              "id": "5328b1cd-04c1-4ec7-a534-3e79f7f6be1f",
+              "name": "Stage",
+              "value": "Grow",
+              "type": "string"
+            },
+            {
+              "id": "d73d387b-cb00-463e-b762-be9a0e1740fb",
+              "name": "Employee ID",
+              "value": "={{ $json['Employee ID'] }}",
+              "type": "string"
+            },
+            {
+              "id": "1632513d-d9d2-422d-b36c-210b74f7695a",
+              "name": "Signal Type",
+              "value": "Succession Review Pending",
+              "type": "string"
+            },
+            {
+              "id": "6bfca69d-7b02-4638-b77c-6d5c43c80a61",
+              "name": "Evidence",
+              "value": "={{ $json['Full Name'] + ' has High succession criticality. Successor identification status: ' + $json['Successor Identified'] + '. Current role: ' + $json['Job Title'] + '. Manager: ' + $json['Manager Name'] + '. HR review is required to confirm succession coverage.' }}",
+              "type": "string"
+            },
+            {
+              "id": "2c959e4d-e893-42da-a7bd-14718afb38a2",
+              "name": "Source Tab",
+              "value": "Growth",
+              "type": "string"
+            },
+            {
+              "id": "5931ef3c-32ef-4d11-97f0-90ca1d4f39ca",
+              "name": "Logged At",
+              "value": "={{ $now.toISO() }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        1152,
+        656
+      ],
+      "id": "2e7c12a8-80b6-4c65-88e5-ecb05f9cc550",
+      "name": "Prepare Succession Signals"
+    },
+    {
+      "parameters": {
+        "numberInputs": 3
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        1488,
+        432
+      ],
+      "id": "4b422b71-f2f0-4857-8740-bb9ac91fcacc",
+      "name": "Combine Grow Signals"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "fa09e84c-30d4-4422-bdb9-e0dc2654d4bb",
+              "name": "Run ID",
+              "value": "={{ $execution.id }}",
+              "type": "string"
+            },
+            {
+              "id": "33e196c2-038d-4a9c-bdd7-08c3a78c6d3f",
+              "name": "Signal ID",
+              "value": "={{ $execution.id + ':Grow:' + $json['Employee ID'] + ':CareerDiscussionDue' }}",
+              "type": "string"
+            },
+            {
+              "id": "2724272b-3f13-4675-9e54-5d9f8fe406c9",
+              "name": "Stage",
+              "value": "Grow",
+              "type": "string"
+            },
+            {
+              "id": "bdfdac13-bd7f-49a4-97cf-fc5d71e58106",
+              "name": "Employee ID",
+              "value": "={{ $json['Employee ID'] }}",
+              "type": "string"
+            },
+            {
+              "id": "831a6261-bdc7-40f7-a82c-fdbe2ebeb7de",
+              "name": "Signal Type",
+              "value": "=Career Discussion Due Soon",
+              "type": "string"
+            },
+            {
+              "id": "b42fbab6-775d-455d-b247-5f954c15cbe1",
+              "name": "Evidence",
+              "value": "={{ $json['Full Name'] + ' has a career discussion scheduled for ' + $json['Next Career Discussion Date'] + '. Career aspiration: ' + $json['Career Aspiration'] + '. Manager: ' + $json['Manager Name'] + '.' }}",
+              "type": "string"
+            },
+            {
+              "id": "2255f5b2-5af0-4ea3-9e6e-8433db408567",
+              "name": "=Source Tab",
+              "value": "Growth",
+              "type": "string"
+            },
+            {
+              "id": "a45637d2-177a-4d3a-9507-ca8f55eb5caf",
+              "name": "Logged At",
+              "value": "={{ $now.toISO() }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        1136,
+        448
+      ],
+      "id": "c8ddcb0c-fcb5-4f92-b929-4f886e1b79ec",
+      "name": "Career Discussion Signals"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1L6Q-QWCFhgtn_BgKGSOecCiXQlM1ZEe7oc40Z4fBKTg",
+          "mode": "list",
+          "cachedResultName": "Employee_LifeCycle_Original (Data)",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1L6Q-QWCFhgtn_BgKGSOecCiXQlM1ZEe7oc40Z4fBKTg/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1690272347,
+          "mode": "list",
+          "cachedResultName": "Signals_Log",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1L6Q-QWCFhgtn_BgKGSOecCiXQlM1ZEe7oc40Z4fBKTg/edit#gid=1690272347"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Run ID",
+              "displayName": "Run ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Signal ID",
+              "displayName": "Signal ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Stage",
+              "displayName": "Stage",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Employee ID",
+              "displayName": "Employee ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Signal Type",
+              "displayName": "Signal Type",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Evidence",
+              "displayName": "Evidence",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Source Tab",
+              "displayName": "Source Tab",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Logged At",
+              "displayName": "Logged At",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1328,
+        656
+      ],
+      "id": "95afdd02-5abe-4616-9a21-139250a5794c",
+      "name": "Succession Signals",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "ErwsASc19Bznx07k",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        0,
+        368
+      ],
+      "id": "000d08c0-8202-4f44-95cd-6df2712508d5",
+      "name": "When Executed by Another Workflow"
+    },
+    {
+      "parameters": {
+        "jsCode": "const context = $('When Executed by Another Workflow').first().json;\nconst masterRunId = String(context['Master Run ID'] ?? '').trim();\nconst reportDate = String(context['Report Date'] ?? '').trim();\n\nif (!masterRunId) {\n  throw new Error(\n    'Master Run ID is missing. Run from the master workflow.'\n  );\n}\n\nif (!reportDate) {\n  throw new Error('Report Date is missing.');\n}\n\nconst rows = $input.all().map(item => item.json);\nconst signals = [];\nconst issues = [];\nconst seen = new Set();\nconst loggedAt = new Date().toISOString();\n\nfor (const [index, row] of rows.entries()) {\n  const employeeId = String(row['Employee ID'] ?? '').trim();\n  const signalType = String(row['Signal Type'] ?? '').trim();\n  const evidence = String(row.Evidence ?? '').trim();\n\n  if (!employeeId || !signalType || !evidence) {\n    issues.push({\n      'Input Item': index + 1,\n      'Employee ID': employeeId,\n      'Issue': 'Employee ID, Signal Type or Evidence is missing.'\n    });\n    continue;\n  }\n\n  // Remove identical signals within this returned result.\n  const key = JSON.stringify([employeeId, signalType, evidence]);\n  if (seen.has(key)) continue;\n  seen.add(key);\n\n  signals.push({\n    ...row,\n    'Master Run ID': masterRunId,\n    'Run ID': masterRunId,\n    'Signal ID': `${masterRunId}:Grow:${employeeId}:${signals.length + 1}`,\n    'Stage': 'Grow',\n    'Employee ID': employeeId,\n    'Signal Type': signalType,\n    'Evidence': evidence,\n    'Source Tab': row['Source Tab'] || 'Growth',\n    'Logged At': loggedAt\n  });\n}\n\nreturn [{\n  json: {\n    'Master Run ID': masterRunId,\n    'Report Date': reportDate,\n    'Stage': 'Grow',\n    'Status': issues.length ? 'partial' : 'completed',\n    'Signal Count': signals.length,\n    'Employees Requiring Review':\n      new Set(signals.map(signal => signal['Employee ID'])).size,\n    'Data Quality Issues': issues,\n    'Signals': signals\n  }\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1712,
+        432
+      ],
+      "id": "2b98c0c2-acc8-4463-bff4-567ccdfa5589",
+      "name": "Combine Grow Signals1"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Read Growth Data": {
+      "main": [
+        [
+          {
+            "node": "Find Missing Mentors",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Career Discussions Due Soon",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Find Succession Gaps",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Find Missing Mentors": {
+      "main": [
+        [
+          {
+            "node": "Add Employee Details",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Read Employee Master": {
+      "main": [
+        [
+          {
+            "node": "Add Employee Details",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Add Career Discussion Employee Details",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Add Succession Employee Details",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Add Employee Details": {
+      "main": [
+        [
+          {
+            "node": "Active Employees Needing Mentors",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Active Employees Needing Mentors": {
+      "main": [
+        [
+          {
+            "node": "Prepare Grow Signals",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Grow Signals": {
+      "main": [
+        [
+          {
+            "node": "Write Grow Signals",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Career Discussions Due Soon": {
+      "main": [
+        [
+          {
+            "node": "Add Career Discussion Employee Details",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Add Career Discussion Employee Details": {
+      "main": [
+        [
+          {
+            "node": "Active Employees with Upcoming Discussions→ Kept",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Active Employees with Upcoming Discussions→ Kept": {
+      "main": [
+        [
+          {
+            "node": "Career Discussion Signals",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Find Succession Gaps": {
+      "main": [
+        [
+          {
+            "node": "Add Succession Employee Details",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Add Succession Employee Details": {
+      "main": [
+        [
+          {
+            "node": "Active Employees with Succession Gaps",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Active Employees with Succession Gaps": {
+      "main": [
+        [
+          {
+            "node": "Prepare Succession Signals",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Succession Signals": {
+      "main": [
+        [
+          {
+            "node": "Succession Signals",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Write Grow Signals": {
+      "main": [
+        [
+          {
+            "node": "Combine Grow Signals",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Career Discussion Signals1": {
+      "main": [
+        [
+          {
+            "node": "Combine Grow Signals",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Career Discussion Signals": {
+      "main": [
+        [
+          {
+            "node": "Prepare Career Discussion Signals1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Succession Signals": {
+      "main": [
+        [
+          {
+            "node": "Combine Grow Signals",
+            "type": "main",
+            "index": 2
+          }
+        ]
+      ]
+    },
+    "Combine Grow Signals": {
+      "main": [
+        [
+          {
+            "node": "Combine Grow Signals1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When Executed by Another Workflow": {
+      "main": [
+        [
+          {
+            "node": "Read Employee Master",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Read Growth Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": true
+  },
+  "versionId": "51b1a3fd-519c-42a2-a733-d4124ea7d368",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "714707c02549a4a271fb7b5245e95fba46c724c78fb8cac05d682e337d501101"
+  },
+  "nodeGroups": [],
+  "id": "JEXXrDYW3bqIP9jO",
+  "tags": []
+}

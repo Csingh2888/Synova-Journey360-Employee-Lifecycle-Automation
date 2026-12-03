@@ -1,0 +1,718 @@
+{
+  "name": "Journey360 – Consolidated HR Report",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "c86bc340-6b4c-4aa1-8db4-cb13a0f9bcaa",
+      "name": "When clicking ‘Execute workflow’",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -32,
+        176
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "ce2d89cc-7cef-41eb-a8f8-1ff1800b55bb",
+              "name": "Master Run ID",
+              "value": "={{ $execution.id }}",
+              "type": "string"
+            },
+            {
+              "id": "b7f29b87-cf0f-4146-adba-d1cbc97aebdc",
+              "name": "Report Date",
+              "value": "={{ $now.setZone('Asia/Kolkata').toISODate() }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "298cd632-4fba-42d0-9f2f-a1d244a78c8c",
+      "name": "Prepare Master Run",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        160,
+        176
+      ]
+    },
+    {
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "lC0y0cxQ34N8iTHQ",
+          "mode": "list",
+          "cachedResultUrl": "/workflow/lC0y0cxQ34N8iTHQ",
+          "cachedResultName": "Onboarding- Anjali"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      },
+      "id": "cc4f8711-70dd-438f-9e4e-b2b65b6fa7cd",
+      "name": "Run Onboarding",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.4,
+      "position": [
+        336,
+        176
+      ]
+    },
+    {
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "KUX32rt16Cd03jsw",
+          "mode": "list",
+          "cachedResultUrl": "/workflow/KUX32rt16Cd03jsw",
+          "cachedResultName": "L& D Mohini"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      },
+      "id": "8c17a0ec-f22c-46f9-bf46-cfd05c1be98e",
+      "name": "Run Learning",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.4,
+      "position": [
+        544,
+        176
+      ]
+    },
+    {
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "9CgkKxnOKt3w4fVf",
+          "mode": "list",
+          "cachedResultUrl": "/workflow/9CgkKxnOKt3w4fVf",
+          "cachedResultName": "Performance Apprisal- JOURNEY360"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      },
+      "id": "d5da72a4-1d7e-4e3c-b33f-3cf2c3cde644",
+      "name": "Run Performance",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.4,
+      "position": [
+        752,
+        176
+      ]
+    },
+    {
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "XKthpA7FsPHTlBis",
+          "mode": "list",
+          "cachedResultUrl": "/workflow/XKthpA7FsPHTlBis",
+          "cachedResultName": "Engagement – Mrudul"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      },
+      "id": "f329ebdf-20b7-44ab-bf74-2bfe0e6e3180",
+      "name": "Run Engagement",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.4,
+      "position": [
+        960,
+        176
+      ]
+    },
+    {
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "JEXXrDYW3bqIP9jO",
+          "mode": "list",
+          "cachedResultUrl": "/workflow/JEXXrDYW3bqIP9jO",
+          "cachedResultName": "Growth- Chetana S"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      },
+      "id": "ad516c9e-bc55-4d22-afdf-f84f70bc8413",
+      "name": "Run Growth",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.4,
+      "position": [
+        1184,
+        176
+      ]
+    },
+    {
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "DnFGFKNKiIROVH5e",
+          "mode": "list",
+          "cachedResultUrl": "/workflow/DnFGFKNKiIROVH5e",
+          "cachedResultName": "Thrive- Chetana"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      },
+      "id": "c0a37d05-2708-4bc1-920f-308a21d10f36",
+      "name": "Run Thrive",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.4,
+      "position": [
+        1360,
+        176
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const context = $('Prepare Master Run').first().json;\nconst masterRunId = String(context['Master Run ID'] ?? '').trim();\nconst reportDate = String(context['Report Date'] ?? '').trim();\n\nif (!masterRunId || !reportDate) {\n  throw new Error('Master Run ID or Report Date is missing.');\n}\n\nconst stageNodes = [\n  { node: 'Run Onboarding', stage: 'Onboard' },\n  { node: 'Run Learning', stage: 'Learn' },\n  { node: 'Run Performance', stage: 'Perform' },\n  { node: 'Run Engagement', stage: 'Engage' },\n  { node: 'Run Growth', stage: 'Grow' },\n  { node: 'Run Thrive', stage: 'Thrive' }\n];\n\nconst stageResults = [];\nconst stageSummary = [];\nconst allSignals = [];\nconst dataQualityIssues = [];\nconst seenSignalIds = new Set();\n\nfor (const { node, stage } of stageNodes) {\n  const items = $(node).all();\n\n  if (items.length !== 1) {\n    throw new Error(`${node} must return exactly one summary item.`);\n  }\n\n  const result = items[0].json;\n\n  if (String(result['Master Run ID'] ?? '').trim() !== masterRunId) {\n    throw new Error(`${node}: Master Run ID does not match.`);\n  }\n\n  if (result['Report Date'] !== reportDate) {\n    throw new Error(`${node}: Report Date does not match.`);\n  }\n\n  if (result.Stage !== stage) {\n    throw new Error(`${node}: Expected Stage \"${stage}\".`);\n  }\n\n  if (!['completed', 'partial'].includes(result.Status)) {\n    throw new Error(`${node}: Unexpected status \"${result.Status}\".`);\n  }\n\n  if (!Array.isArray(result.Signals)) {\n    throw new Error(`${node}: Signals must be an array.`);\n  }\n\n  if (result['Signal Count'] !== result.Signals.length) {\n    throw new Error(`${node}: Signal Count does not match Signals.`);\n  }\n\n  const stageIssues = result['Data Quality Issues'] ?? [];\n\n  if (!Array.isArray(stageIssues)) {\n    throw new Error(`${node}: Data Quality Issues must be an array.`);\n  }\n\n  for (const issue of stageIssues) {\n    dataQualityIssues.push({\n      Stage: stage,\n      Details: issue\n    });\n  }\n\n  for (const signal of result.Signals) {\n    const signalId = String(signal['Signal ID'] ?? '').trim();\n    const employeeId = String(signal['Employee ID'] ?? '').trim();\n\n    if (\n      !signalId ||\n      !employeeId ||\n      !String(signal['Signal Type'] ?? '').trim() ||\n      !String(signal.Evidence ?? '').trim()\n    ) {\n      throw new Error(`${node}: A signal has missing required fields.`);\n    }\n\n    if (\n      String(signal['Master Run ID'] ?? '').trim() !== masterRunId ||\n      signal.Stage !== stage\n    ) {\n      throw new Error(`${node}: Signal context does not match its stage.`);\n    }\n\n    if (seenSignalIds.has(signalId)) {\n      throw new Error(`Duplicate Signal ID: ${signalId}`);\n    }\n\n    seenSignalIds.add(signalId);\n    allSignals.push(signal);\n  }\n\n  stageSummary.push({\n    Stage: stage,\n    Status: result.Status,\n    'Signal Count': result.Signals.length,\n    'Employees Requiring Review': new Set(\n      result.Signals.map(signal =>\n        String(signal['Employee ID']).trim().toUpperCase()\n      )\n    ).size,\n    'Data Quality Issue Count': stageIssues.length\n  });\n\n  stageResults.push(result);\n}\n\nconst partialStages = stageSummary\n  .filter(stage =>\n    stage.Status !== 'completed' ||\n    stage['Data Quality Issue Count'] > 0\n  )\n  .map(stage => stage.Stage);\n\nreturn [{\n  json: {\n    'Master Run ID': masterRunId,\n    'Report Date': reportDate,\n    'Status': partialStages.length ? 'partial' : 'completed',\n    'Stages Collected': stageResults.length,\n    'Partial Stages': partialStages,\n    'Total Signal Count': allSignals.length,\n    'Employees Requiring Review': new Set(\n      allSignals.map(signal =>\n        String(signal['Employee ID']).trim().toUpperCase()\n      )\n    ).size,\n    'Stage Summary': stageSummary,\n    'Data Quality Issues': dataQualityIssues,\n    'Signals': allSignals,\n    'Stage Results': stageResults\n  }\n}];"
+      },
+      "id": "66322383-5b4b-4168-a2bf-81a3c0d5b6ca",
+      "name": "Collect All Stage Results",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1536,
+        176
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const data = $input.first().json;\n\nconst stageResults = data['Stage Results'];\nif (!Array.isArray(stageResults)) {\n  throw new Error(\n    'Stage Results is missing. Connect this node after Collect All Stage Results.'\n  );\n}\n\nconst escapeHtml = value => String(value ?? '')\n  .replace(/&/g, '&amp;')\n  .replace(/</g, '&lt;')\n  .replace(/>/g, '&gt;')\n  .replace(/\"/g, '&quot;')\n  .replace(/'/g, '&#39;');\n\nconst format = value => escapeHtml(\n  String(value ?? '').replace(/\\*\\*/g, '')\n).replace(/\\r?\\n/g, '<br>');\n\nconst normalizeId = value =>\n  String(value ?? '').trim().toUpperCase();\n\nconst workflows = [\n  { code: 'Onboard', title: 'Onboarding', color: '#2563eb' },\n  { code: 'Learn', title: 'Learning & Development', color: '#0891b2' },\n  { code: 'Perform', title: 'Performance', color: '#7c3aed' },\n  { code: 'Engage', title: 'Engagement', color: '#059669' },\n  { code: 'Grow', title: 'Growth', color: '#d97706' },\n  { code: 'Thrive', title: 'Thrive / Offboarding', color: '#dc2626' }\n];\n\nconst reportDate = data['Report Date'] ?? '';\nconst masterRunId = data['Master Run ID'] ?? '';\n\nconst partial = data.Status !== 'completed' ||\n  workflows.some(workflow => {\n    const result = stageResults.find(r => r.Stage === workflow.code);\n    return !result || result.Status !== 'completed';\n  });\n\nfunction panel(title, text, background, color) {\n  if (!String(text ?? '').trim()) return '';\n\n  return `\n    <div style=\"background:${background};padding:15px;\n      border-radius:9px;margin-top:12px;\">\n      <div style=\"font-size:12px;font-weight:bold;\n        color:${color};margin-bottom:8px;\">\n        ${escapeHtml(title)}\n      </div>\n      <div style=\"font-size:14px;line-height:1.7;\">\n        ${format(text)}\n      </div>\n    </div>`;\n}\n\nfunction issueText(issue) {\n  if (typeof issue === 'string') return issue;\n  return JSON.stringify(issue);\n}\n\nfunction employeeCard(id, signals, reports, color) {\n  const report = reports.find(r =>\n    normalizeId(r.Employee_ID ?? r['Employee ID']) === id\n  );\n\n  const description = report\n    ? [report.Department, report.Job_Role].filter(Boolean).join(' · ')\n    : '';\n\n  const findings = signals.map(signal => {\n    const tasks = Array.isArray(signal['Pending Tasks'])\n      ? signal['Pending Tasks']\n      : [];\n\n    return `\n      <div style=\"padding:12px 0;border-bottom:1px solid #e5e7eb;\">\n        <div style=\"font-weight:bold;color:#92400e;\n          margin-bottom:6px;\">\n          ${escapeHtml(signal['Signal Type'] || 'Follow-up')}\n        </div>\n        <div style=\"line-height:1.7;\">\n          ${format(signal.Evidence)}\n        </div>\n        ${tasks.length ? `\n          <div style=\"margin-top:8px;font-size:13px;color:#475569;\">\n            <strong>Pending tasks:</strong>\n            ${tasks.map(escapeHtml).join(', ')}\n          </div>` : ''}\n        ${signal['Source Tab'] ? `\n          <div style=\"margin-top:8px;font-size:12px;color:#64748b;\">\n            Source: ${escapeHtml(signal['Source Tab'])}\n          </div>` : ''}\n      </div>`;\n  }).join('');\n\n  return `\n    <div style=\"border:1px solid #e2e8f0;border-radius:12px;\n      padding:18px;margin-top:16px;background:#ffffff;\">\n      <div style=\"font-size:17px;font-weight:bold;color:${color};\">\n        Employee ${escapeHtml(id)}\n      </div>\n      ${description ? `\n        <div style=\"color:#64748b;font-size:13px;margin-top:5px;\">\n          ${escapeHtml(description)}\n        </div>` : ''}\n\n      ${report ? panel(\n        'EMPLOYEE SUMMARY — AI-GENERATED',\n        report.Employee_Summary,\n        '#f8fafc',\n        '#334155'\n      ) : ''}\n\n      ${report ? panel(\n        'STRENGTHS — AI-GENERATED',\n        report.Key_Positive_Points,\n        '#ecfdf5',\n        '#047857'\n      ) : ''}\n\n      ${findings ? `\n        <div style=\"background:#fffbeb;padding:14px;\n          border-radius:9px;margin-top:12px;font-size:14px;\">\n          <div style=\"font-size:12px;font-weight:bold;color:#b45309;\">\n            WORKFLOW FINDINGS FOR HUMAN REVIEW\n          </div>\n          ${findings}\n        </div>` : ''}\n\n      ${report ? panel(\n        'AREAS FOR REVIEW — AI-GENERATED',\n        report.Areas_for_Review,\n        '#fff7ed',\n        '#c2410c'\n      ) : ''}\n\n      ${report ? panel(\n        'FINANCE INSIGHT',\n        report.Finance_Insight,\n        '#f8fafc',\n        '#475569'\n      ) : ''}\n\n      ${report ? panel(\n        'HR & PERFORMANCE INSIGHT',\n        report.HR_Performance_Insight,\n        '#f8fafc',\n        '#475569'\n      ) : ''}\n\n      ${report ? panel(\n        'SUGGESTED NEXT STEPS — HUMAN REVIEW',\n        report.Suggested_Human_Review,\n        '#eef2ff',\n        '#4338ca'\n      ) : ''}\n\n      ${report?.Important_Limitations ? `\n        <p style=\"font-size:12px;line-height:1.6;color:#64748b;\">\n          ${format(report.Important_Limitations)}\n        </p>` : ''}\n    </div>`;\n}\n\nfunction workflowSection(workflow, index) {\n  const result = stageResults.find(r => r.Stage === workflow.code);\n\n  if (!result) {\n    return `\n      <div style=\"background:white;padding:22px;margin-top:22px;\n        border:1px solid #e2e8f0;border-radius:12px;\">\n        <h2>${index + 1}. ${escapeHtml(workflow.title)}</h2>\n        <p>Workflow result unavailable. Coverage is incomplete.</p>\n      </div>`;\n  }\n\n  const signals = Array.isArray(result.Signals) ? result.Signals : [];\n  const reports = Array.isArray(result['Employee Reports'])\n    ? result['Employee Reports']\n    : [];\n  const issues = Array.isArray(result['Data Quality Issues'])\n    ? result['Data Quality Issues']\n    : [];\n\n  const employees = new Map();\n\n  for (const signal of signals) {\n    const id = normalizeId(signal['Employee ID']);\n    if (!id) throw new Error(`${workflow.title}: signal Employee ID is missing.`);\n    if (!employees.has(id)) employees.set(id, []);\n    employees.get(id).push(signal);\n  }\n\n  for (const report of reports) {\n    const id = normalizeId(report.Employee_ID ?? report['Employee ID']);\n    if (!id) throw new Error(`${workflow.title}: report Employee ID is missing.`);\n    if (!employees.has(id)) employees.set(id, []);\n  }\n\n  const employeesWithSignals = new Set(\n    signals.map(s => normalizeId(s['Employee ID'])).filter(Boolean)\n  ).size;\n\n  const metricNames = [\n    'Total Records',\n    'Valid Records',\n    'Employees Analysed',\n    'Active Records Analysed',\n    'Inactive Records Excluded',\n    'Records Requiring Correction',\n    'Matched Exit Cases Analysed',\n    'Cases With Pending Tasks',\n    'Pending Task Count'\n  ];\n\n  const metrics = metricNames\n    .filter(name => result[name] !== undefined)\n    .map(name => `\n      <div style=\"margin:5px 0;\">\n        ${escapeHtml(name)}:\n        <strong>${escapeHtml(result[name])}</strong>\n      </div>`)\n    .join('');\n\n  const cards = [...employees.keys()]\n    .sort()\n    .map(id => employeeCard(\n      id, employees.get(id), reports, workflow.color\n    ))\n    .join('');\n\n  return `\n    <div style=\"background:#ffffff;border:1px solid #e2e8f0;\n      border-radius:14px;margin-top:24px;overflow:hidden;\">\n      <div style=\"background:${workflow.color};padding:20px;color:white;\">\n        <div style=\"font-size:21px;font-weight:bold;\">\n          ${index + 1}. ${escapeHtml(workflow.title)}\n        </div>\n        <div style=\"font-size:13px;margin-top:8px;\">\n          Coverage status: ${escapeHtml(result.Status)}\n          &nbsp;|&nbsp; Findings: ${signals.length}\n          &nbsp;|&nbsp; Employee IDs with findings: ${employeesWithSignals}\n        </div>\n      </div>\n\n      <div style=\"padding:20px;\">\n        ${metrics ? `\n          <div style=\"background:#f8fafc;padding:14px;\n            border-radius:9px;font-size:13px;color:#475569;\">\n            ${metrics}\n          </div>` : ''}\n\n        ${result.Status !== 'completed' ? panel(\n          'PARTIAL COVERAGE',\n          'This workflow has incomplete coverage. Review its counts before using the report.',\n          '#fffbeb',\n          '#92400e'\n        ) : ''}\n\n        ${cards || `\n          <p style=\"font-size:14px;line-height:1.7;color:#475569;\">\n            No follow-up findings or employee reports were returned\n            by this workflow for this run.\n          </p>`}\n\n        ${issues.length ? panel(\n          'DATA QUALITY ISSUES',\n          issues.map(issueText).join('\\n'),\n          '#fef2f2',\n          '#b91c1c'\n        ) : ''}\n      </div>\n    </div>`;\n}\n\nconst sections = workflows.map(workflowSection).join('');\n\nconst totalSignals = stageResults.reduce(\n  (sum, result) =>\n    sum + (Array.isArray(result.Signals) ? result.Signals.length : 0),\n  0\n);\n\nconst uniqueEmployees = new Set(\n  stageResults.flatMap(result =>\n    (Array.isArray(result.Signals) ? result.Signals : [])\n      .map(signal => normalizeId(signal['Employee ID']))\n      .filter(Boolean)\n  )\n).size;\n\nconst subject = `Journey360 Insights | ${reportDate}` +\n  (partial ? ' | Partial Coverage' : '');\n\nconst html = `<!DOCTYPE html>\n<html>\n<body style=\"margin:0;padding:0;background:#f3f4f7;\n  font-family:Arial,sans-serif;color:#243247;\">\n<table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\">\n<tr><td align=\"center\" style=\"padding:28px 12px;\">\n<table role=\"presentation\" width=\"800\" cellpadding=\"0\" cellspacing=\"0\"\n  style=\"width:100%;max-width:800px;\">\n<tr><td>\n\n  <div style=\"background:#4338ca;padding:28px;\n    border-radius:14px;color:white;\">\n    <div style=\"font-size:28px;font-weight:bold;\">\n      Journey360 Insights\n    </div>\n    <p style=\"color:#e0e7ff;margin:8px 0 24px;\">\n      Consolidated Employee Lifecycle Report · ${escapeHtml(reportDate)}\n    </p>\n\n    <table role=\"presentation\" width=\"100%\" cellpadding=\"8\">\n      <tr>\n        <td align=\"center\" width=\"33%\">\n          <div style=\"font-size:27px;font-weight:bold;\">\n            ${stageResults.length}\n          </div>\n          <div style=\"font-size:11px;\">WORKFLOW RESULTS</div>\n        </td>\n        <td align=\"center\" width=\"33%\">\n          <div style=\"font-size:27px;font-weight:bold;\">\n            ${totalSignals}\n          </div>\n          <div style=\"font-size:11px;\">FOLLOW-UP FINDINGS</div>\n        </td>\n        <td align=\"center\" width=\"33%\">\n          <div style=\"font-size:27px;font-weight:bold;\">\n            ${uniqueEmployees}\n          </div>\n          <div style=\"font-size:11px;\">EMPLOYEE IDs WITH FINDINGS</div>\n        </td>\n      </tr>\n    </table>\n  </div>\n\n  <p style=\"font-size:14px;line-height:1.8;margin:22px 0;\">\n    Hello HR Team,<br>\n    Below are the results grouped by workflow, from onboarding\n    through offboarding. Findings and AI-generated suggestions\n    require human review.\n  </p>\n\n  ${partial ? panel(\n    'PARTIAL COVERAGE',\n    'One or more workflow results are incomplete. Performance AI analysis covers only the employee reports shown in its section.',\n    '#fffbeb',\n    '#92400e'\n  ) : ''}\n\n  ${sections}\n\n  <div style=\"padding:22px 0;font-size:12px;\n    line-height:1.8;color:#64748b;\">\n    <strong>Important limitations</strong><br>\n    Findings reflect the configured checks and source data available\n    for this run. No finding does not establish that all tasks are complete.\n    Employee identities and role details across sources require verification.\n    Thrive checks cover the four configured exit task fields.\n    AI observations do not replace HR judgment.<br><br>\n    Master Run ID: ${escapeHtml(masterRunId)}<br>\n    Journey360 · Employee Lifecycle Insights\n  </div>\n\n</td></tr>\n</table>\n</td></tr>\n</table>\n</body>\n</html>`;\n\nreturn [{\n  json: {\n    ...data,\n    'Email Subject': subject,\n    'Email HTML': html,\n    'Report Built At': new Date().toISOString()\n  }\n}];"
+      },
+      "id": "93b21e10-313c-4d6f-8497-8298b4171761",
+      "name": "Build Consolidated HR Report",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1712,
+        176
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "draft",
+        "subject": "=\t{{ $json['Email Subject'] }}",
+        "emailType": "html",
+        "message": "={{ $json['Email HTML'] }}",
+        "options": {
+          "sendTo": "teamsynova2026@gmail.com"
+        }
+      },
+      "id": "a8b6d5b1-562c-4653-a6a8-6932eae43e45",
+      "name": "Create a draft",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        1888,
+        176
+      ],
+      "webhookId": "b465f6ff-715d-48f2-b537-b4feef619ada",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "ZIwWL73hrL0oePqV",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "111341db-cd31-4515-82b7-2162a6cd45c0",
+              "name": "master_run_id",
+              "value": "={{ $json['Master Run ID'] }}",
+              "type": "string"
+            },
+            {
+              "id": "3ea7342a-895f-46ff-ab0e-0489fec5af83",
+              "name": "report_date",
+              "value": "={{ $json['Report Date'] }}",
+              "type": "string"
+            },
+            {
+              "id": "7734a2d0-76cd-435a-a5f7-6a74fc09a658",
+              "name": "coverage_status",
+              "value": "={{ $json.Status }}",
+              "type": "string"
+            },
+            {
+              "id": "ec1cded9-68d3-4414-9aa7-2002432399f5",
+              "name": "report_data",
+              "value": "={{ $json }}",
+              "type": "object"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "bf30111c-bb44-425b-aba4-6b0b2e2c033b",
+      "name": "Prepare Database Report",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        1888,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const report = $input.first().json;\n\nconst masterRunId = String(\n  report['Master Run ID'] ?? ''\n).trim();\n\nconst reportDate = String(\n  report['Report Date'] ?? ''\n).trim();\n\nconst stageResults = report['Stage Results'];\n\nif (!masterRunId || !reportDate || !Array.isArray(stageResults)) {\n  throw new Error(\n    'Missing report data. Connect this node directly to Collect All Stage Results.'\n  );\n}\n\nconst workflows = [\n  { code: 'Onboard', name: 'Onboarding' },\n  { code: 'Learn', name: 'L&D' },\n  { code: 'Perform', name: 'Performance' },\n  { code: 'Engage', name: 'Engagement' },\n  { code: 'Grow', name: 'Growth' },\n  { code: 'Thrive', name: 'Thrive' }\n];\n\nconst rows = [];\nconst seenIds = new Set();\n\nfor (const workflow of workflows) {\n  const matches = stageResults.filter(\n    stage => stage.Stage === workflow.code\n  );\n\n  if (matches.length !== 1) {\n    throw new Error(\n      `${workflow.name}: expected exactly one stage result.`\n    );\n  }\n\n  const stage = matches[0];\n\n  if (!Array.isArray(stage.Signals)) {\n    throw new Error(\n      `${workflow.name}: Signals must be an array.`\n    );\n  }\n\n  if (!['completed', 'partial'].includes(stage.Status)) {\n    throw new Error(\n      `${workflow.name}: invalid coverage status.`\n    );\n  }\n\n  for (const signal of stage.Signals) {\n    const originalSignalId = String(\n      signal['Signal ID'] ?? ''\n    ).trim();\n\n    const employeeId = String(\n      signal['Employee ID'] ?? ''\n    ).trim();\n\n    if (!originalSignalId || !employeeId) {\n      throw new Error(\n        `${workflow.name}: a finding is missing its Signal ID or Employee ID.`\n      );\n    }\n\n    // Unique sheet key for this run, workflow, and finding.\n    const sheetSignalId =\n      `${masterRunId}:${workflow.code}:${originalSignalId}`;\n\n    if (seenIds.has(sheetSignalId)) {\n      throw new Error(\n        `Duplicate finding detected: ${sheetSignalId}`\n      );\n    }\n\n    seenIds.add(sheetSignalId);\n\n    rows.push({\n      json: {\n        Master_Run_ID: masterRunId,\n        Report_Date: reportDate,\n        Workflow: workflow.name,\n        Coverage_Status: stage.Status,\n        Employee_ID: employeeId,\n        Signal_ID: sheetSignalId,\n        Signal_Type: String(signal['Signal Type'] ?? ''),\n        Evidence: String(signal.Evidence ?? ''),\n        Source_Tab: String(signal['Source Tab'] ?? ''),\n        Logged_At: String(signal['Logged At'] ?? ''),\n        Review_Status: 'Pending Human Review'\n      }\n    });\n  }\n}\n\nreturn rows;"
+      },
+      "id": "31149e43-9d4b-48e7-9f6f-9be27f0f27a4",
+      "name": "Prepare Output Sheet Rows",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1728,
+        384
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "1L6Q-QWCFhgtn_BgKGSOecCiXQlM1ZEe7oc40Z4fBKTg",
+          "mode": "list",
+          "cachedResultName": "Employee_LifeCycle_Original (Data)",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1L6Q-QWCFhgtn_BgKGSOecCiXQlM1ZEe7oc40Z4fBKTg/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1178429376,
+          "mode": "list",
+          "cachedResultName": "Output",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1L6Q-QWCFhgtn_BgKGSOecCiXQlM1ZEe7oc40Z4fBKTg/edit#gid=1178429376"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [
+            "Signal_ID"
+          ],
+          "schema": [
+            {
+              "id": "Master_Run_ID",
+              "displayName": "Master_Run_ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Report_Date",
+              "displayName": "Report_Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Workflow",
+              "displayName": "Workflow",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Coverage_Status",
+              "displayName": "Coverage_Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Employee_ID",
+              "displayName": "Employee_ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Signal_ID",
+              "displayName": "Signal_ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Signal_Type",
+              "displayName": "Signal_Type",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Evidence",
+              "displayName": "Evidence",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Source_Tab",
+              "displayName": "Source_Tab",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Logged_At",
+              "displayName": "Logged_At",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Review_Status",
+              "displayName": "Review_Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "ad2979a0-a2e0-48c5-9cd7-ba51553b60ee",
+      "name": "Append or update row in sheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1952,
+        384
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "ErwsASc19Bznx07k",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "teamsynova2026@gmail.com",
+        "subject": "={{ $('Build Consolidated HR Report').first().json['Email Subject'] }}",
+        "message": "={{ $('Build Consolidated HR Report').first().json['Email HTML'] }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        2112,
+        176
+      ],
+      "id": "0a2bc0fa-9c58-4bb2-a92c-0b5413717e03",
+      "name": "Send a message",
+      "webhookId": "7da8718b-fdf2-4443-94a6-5a198ace9914",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "ZIwWL73hrL0oePqV",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "tableId": "journey360_reports",
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldId": "master_run_id",
+              "fieldValue": "={{ $json.master_run_id }}"
+            },
+            {
+              "fieldId": "report_date",
+              "fieldValue": "={{ $json.report_date }}"
+            },
+            {
+              "fieldId": "coverage_status",
+              "fieldValue": "={{ $json.coverage_status }}"
+            },
+            {
+              "fieldId": "report_data",
+              "fieldValue": "={{ $json.report_data }}"
+            }
+          ]
+        }
+      },
+      "id": "932007db-577b-4eff-99bc-9c7669fcdd6b",
+      "name": "Supabase- Lovable",
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        2064,
+        0
+      ],
+      "credentials": {
+        "supabaseApi": {
+          "id": "wZLG82eBrHokrUTB",
+          "name": "Supabase account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Prepare Master Run",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Master Run": {
+      "main": [
+        [
+          {
+            "node": "Run Onboarding",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run Onboarding": {
+      "main": [
+        [
+          {
+            "node": "Run Learning",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run Learning": {
+      "main": [
+        [
+          {
+            "node": "Run Performance",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run Performance": {
+      "main": [
+        [
+          {
+            "node": "Run Engagement",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run Engagement": {
+      "main": [
+        [
+          {
+            "node": "Run Growth",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run Growth": {
+      "main": [
+        [
+          {
+            "node": "Run Thrive",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run Thrive": {
+      "main": [
+        [
+          {
+            "node": "Collect All Stage Results",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Collect All Stage Results": {
+      "main": [
+        [
+          {
+            "node": "Build Consolidated HR Report",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Prepare Output Sheet Rows",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Consolidated HR Report": {
+      "main": [
+        [
+          {
+            "node": "Create a draft",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Prepare Database Report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Database Report": {
+      "main": [
+        [
+          {
+            "node": "Supabase- Lovable",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Output Sheet Rows": {
+      "main": [
+        [
+          {
+            "node": "Append or update row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create a draft": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": true
+  },
+  "versionId": "56a57cf4-0c01-4372-8a0f-f2bc6e5e98e8",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "714707c02549a4a271fb7b5245e95fba46c724c78fb8cac05d682e337d501101"
+  },
+  "nodeGroups": [],
+  "id": "YzxojW4edCRiowIq",
+  "tags": []
+}
