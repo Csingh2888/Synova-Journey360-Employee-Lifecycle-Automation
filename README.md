@@ -131,7 +131,7 @@ Supports HR teams and managers in identifying employee development conversations
 
 **Workflow Screenshot**
 
-<!-- Add career growth screenshot after uploading it. -->
+![Career Growth Workflow](screenshots/career-growth-workflow.png)
 
 [View Career Growth Workflow Files](https://drive.google.com/drive/folders/1GxORLPGFlKiVnKq8GZnkY5HmB0ycd3Z0)
 
@@ -168,7 +168,7 @@ Provides HR teams with a clearer view of pending offboarding responsibilities an
 
 **Workflow Screenshot**
 
-<!-- Add Exit–Thrive screenshot after uploading it. -->
+![Exit–Thrive Workflow](screenshots/exit-thrive-workflow.png)
 
 [View Exit–Thrive Workflow Files](https://drive.google.com/drive/folders/1GxORLPGFlKiVnKq8GZnkY5HmB0ycd3Z0)
 
@@ -209,7 +209,7 @@ Provides centralized visibility into employee lifecycle findings while preservin
 
 **Workflow Screenshot**
 
-<!-- Add Combined Hero screenshot after uploading it. -->
+![Combined Hero Workflow](screenshots/combined-hero-workflow.png)
 
 [View Combined Hero Workflow Files](https://drive.google.com/drive/folders/1GxORLPGFlKiVnKq8GZnkY5HmB0ycd3Z0)
 
@@ -250,7 +250,7 @@ The dashboard presents employee lifecycle information across seven stages.
 
 **Dashboard Screenshot**
 
-<!-- Add Lovable dashboard screenshot after uploading it. -->
+![Journey360 HR Dashboard](screenshots/journey360-dashboard.png)
 
 [Open Journey360 Dashboard Preview](https://lovable.dev/preview/5TqpUmPABhtbcsymdXymkf9v157dIQiG)
 
@@ -283,6 +283,8 @@ The architecture represents the high-level reporting flow. Refer to the final wo
 ### Employee Dataset
 
 The project uses synthetic employee information for demonstration.
+
+![Employee Lifecycle Dataset](screenshots/employee-lifecycle-dataset.png)
 
 [View Original Employee Lifecycle Dataset](https://docs.google.com/spreadsheets/d/1L6Q-QWCFhgtn_BgKGSOecCiXQlM1ZEe7oc40Z4fBKTg/edit?gid=2135831869#gid=2135831869)
 
