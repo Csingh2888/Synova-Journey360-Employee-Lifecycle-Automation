@@ -30,11 +30,9 @@ Connecting People, Processes, Data and AI
 
 ## 📌 Project Overview
 
-Journey360 is an employee lifecycle automation and HR insights solution developed by Team Synova during a Generative AI Hackathon.
+Journey360 is a GenAI hackathon prototype developed by Team Synova to connect employee lifecycle workflows and consolidate findings for HR and manager review. It uses synthetic employee records, n8n automation, Google Sheets reporting and a Lovable dashboard connected to Supabase.
 
-The project connects multiple employee lifecycle workflows and consolidates their findings for HR and manager review using n8n, Google Sheets, JavaScript, Generative AI and Supabase.
-
-The project website was created using Google Stitch and Google AI Studio. A separate Lovable dashboard connected to Supabase presents consolidated workflow results.
+**My focus:** Career Growth, Exit–Thrive, six-module integration, consolidated reporting and dashboard development.
 
 **AI recommends. HR and managers decide.**
 
@@ -42,56 +40,29 @@ The project website was created using Google Stitch and Google AI Studio. A sepa
 
 ## 👩‍💻 My Role in Journey360
 
-**Contributor: Chetana Singh**
+**Contributor:** Chetana Singh | **Team:** Synova
 
-**Team: Synova**
-
-My responsibilities focused on business process automation, workflow integration, consolidated reporting and dashboard development.
-
-### My Key Deliverables
-
-| Deliverable | Contribution |
+| Deliverable | My contribution |
 |---|---|
-| Career Growth Workflow | Mentorship, career discussions and succession-planning follow-up |
-| Exit–Thrive Workflow | Employee offboarding and pending activity tracking |
-| Combined Hero Workflow | Integration of six workflow modules |
-| Email Reporting | Consolidated workflow findings for review |
-| Google Sheets Reporting | Output master sheet and employee-level findings |
-| Supabase Integration | Storage of consolidated reporting data |
-| Lovable Dashboard | Dashboard interface for HR insights |
-
-[Explore My Workflow and Integration Files](https://drive.google.com/drive/folders/1GxORLPGFlKiVnKq8GZnkY5HmB0ycd3Z0)
+| Career Growth | Mentorship, career discussions and succession follow-up |
+| Exit–Thrive | Offboarding status checks and pending activities |
+| Combined Hero | Integration of six workflow modules |
+| Email reporting | Consolidated findings for review |
+| Google Sheets | Output master sheet and employee-level findings |
+| Supabase | Consolidated reporting data storage |
+| Lovable | HR dashboard interface |
 
 ---
 
 ## 🎯 Business Problem
 
-HR teams manage employee lifecycle activities across multiple records, departments and stakeholders.
-
-Common challenges include:
-
-- Fragmented employee information
-- Manual tracking of employee lifecycle activities
-- Delayed follow-ups and missed deadlines
-- Limited visibility into pending activities
-- Time-consuming consolidated reporting
-- Inconsistent information across workflows
-- Complex cross-department handoffs
+HR teams must coordinate employee activities across multiple records, departments and stakeholders. Fragmented data, manual tracking and inconsistent handoffs make pending activities difficult to identify and reporting time-consuming.
 
 ---
 
 ## 💡 Proposed Solution
 
-Journey360 connects employee lifecycle workflows through structured data processing, automation and consolidated reporting.
-
-The solution is designed to help HR teams and managers:
-
-- Identify pending employee lifecycle activities
-- Monitor employee development and offboarding requirements
-- Consolidate findings across multiple workflows
-- Improve visibility into process status
-- Support timely follow-ups
-- Review AI-assisted recommendations before making decisions
+Journey360 combines record matching, rules-based automation and AI-assisted summaries where configured. It consolidates workflow findings into structured reports and dashboard views for HR and manager review.
 
 ---
 
@@ -129,8 +100,6 @@ Identify employee growth and development activities that require HR or manager a
 
 Supports HR teams and managers in identifying employee development conversations and actions requiring follow-up.
 
-**Workflow Screenshot**
-
 ![Career Growth Workflow](screenshots/career-growth-workflow.png)
 
 [View Career Growth Workflow Files](https://drive.google.com/drive/folders/1GxORLPGFlKiVnKq8GZnkY5HmB0ycd3Z0)
@@ -165,8 +134,6 @@ Improve visibility into pending employee offboarding activities and support time
 **Business Value**
 
 Provides HR teams with a clearer view of pending offboarding responsibilities and supports coordination across departments.
-
-**Workflow Screenshot**
 
 ![Exit–Thrive Workflow](screenshots/exit-thrive-workflow.png)
 
@@ -207,8 +174,6 @@ Connect six employee lifecycle workflow modules and consolidate their findings i
 
 Provides centralized visibility into employee lifecycle findings while preserving the individual requirements of each workflow.
 
-**Workflow Screenshot**
-
 ![Combined Hero Workflow](screenshots/combined-hero-workflow.png)
 
 [View Combined Hero Workflow Files](https://drive.google.com/drive/folders/1GxORLPGFlKiVnKq8GZnkY5HmB0ycd3Z0)
@@ -248,8 +213,6 @@ The dashboard presents employee lifecycle information across seven stages.
 - Milestone progress
 - Consolidated workflow findings
 
-**Dashboard Screenshot**
-
 ![Journey360 HR Dashboard](screenshots/journey360-dashboard.png)
 
 [Open Journey360 Dashboard Preview](https://lovable.dev/preview/5TqpUmPABhtbcsymdXymkf9v157dIQiG)
@@ -274,7 +237,7 @@ flowchart TD
     J --> K
 ```
 
-The architecture represents the high-level reporting flow. Refer to the final workflow exports for exact module boundaries and execution order.
+The project covers seven lifecycle stages, while the Combined Hero integrates six modules. This diagram is a conceptual reporting flow, not an exact execution sequence. Refer to the final workflow exports for module boundaries and execution order.
 
 ---
 
@@ -282,23 +245,27 @@ The architecture represents the high-level reporting flow. Refer to the final wo
 
 ### Employee Dataset
 
-The project uses synthetic employee information for demonstration.
+The prototype uses synthetic employee information.
 
 ![Employee Lifecycle Dataset](screenshots/employee-lifecycle-dataset.png)
 
-[View Original Employee Lifecycle Dataset](https://docs.google.com/spreadsheets/d/1L6Q-QWCFhgtn_BgKGSOecCiXQlM1ZEe7oc40Z4fBKTg/edit?gid=2135831869#gid=2135831869)
-
-### My Workflow Resources
-
 | Resource | Access |
 |---|---|
-| Career Growth Workflow | [View Files](https://drive.google.com/drive/folders/1GxORLPGFlKiVnKq8GZnkY5HmB0ycd3Z0) |
-| Exit–Thrive Workflow | [View Files](https://drive.google.com/drive/folders/1GxORLPGFlKiVnKq8GZnkY5HmB0ycd3Z0) |
-| Combined Hero Workflow | [View Files](https://drive.google.com/drive/folders/1GxORLPGFlKiVnKq8GZnkY5HmB0ycd3Z0) |
-| Output Master Sheet | [View Report](https://docs.google.com/spreadsheets/d/1L6Q-QWCFhgtn_BgKGSOecCiXQlM1ZEe7oc40Z4fBKTg/edit?gid=1178429376#gid=1178429376) |
-| Lovable HR Dashboard | [View Dashboard](https://lovable.dev/preview/5TqpUmPABhtbcsymdXymkf9v157dIQiG) |
-| Supabase Database | Restricted Access |
-| Project Website | Link to be added |
+| Original synthetic dataset | [View dataset](https://docs.google.com/spreadsheets/d/1L6Q-QWCFhgtn_BgKGSOecCiXQlM1ZEe7oc40Z4fBKTg/edit?gid=2135831869#gid=2135831869) |
+| Growth, Exit–Thrive and Combined Hero | [Original workflow files](https://drive.google.com/drive/folders/1GxORLPGFlKiVnKq8GZnkY5HmB0ycd3Z0) |
+| Output Master Sheet | [View report](https://docs.google.com/spreadsheets/d/1L6Q-QWCFhgtn_BgKGSOecCiXQlM1ZEe7oc40Z4fBKTg/edit?gid=1178429376#gid=1178429376) |
+| Lovable HR Dashboard | [Open preview](https://lovable.dev/preview/5TqpUmPABhtbcsymdXymkf9v157dIQiG) |
+| Supabase | Restricted to authorised project members |
+
+### Repository navigation
+
+- `screenshots/` — dataset, workflow and dashboard images.
+- `workflows/` — intended location for reviewed n8n exports and import instructions, if published.
+- `README.md` — project documentation.
+
+The original team project website was created using Google Stitch and Google AI Studio. Its URL and the original team GitHub repository URL are not yet supplied.
+
+External resources may require team permission.
 
 ---
 
@@ -355,7 +322,7 @@ This personal portfolio repository highlights my individual contributions while 
 | Google AI Studio | Team project website creation |
 | Generative AI | AI-assisted summaries where configured |
 
-The team's broader AI toolkit also includes ChatGPT, Claude, Gemini, Groq, Vercel and Gamma. Not every tool is used in every workflow.
+The team also listed ChatGPT, Claude, Gemini, Groq, Vercel and Gamma in its broader toolkit; this does not imply that every tool is used in every workflow.
 
 ---
 
@@ -405,25 +372,25 @@ These are demonstration checks rather than formal production testing results.
 
 ---
 
-## 📚 Key Learnings
+## 📚 Business Analyst Skills & Key Learnings
 
-- Translating business requirements into automated workflows
-- Business process analysis and automation
-- Employee lifecycle data management
-- Integration of multiple independent workflows
-- Data standardization and employee-level mapping
-- JavaScript-based data processing
-- Consolidated reporting and business insights
-- Supabase data storage integration
-- Lovable dashboard development
-- Generative AI applications in business operations
-- Cross-functional teamwork and collaboration
+| Competency | Project application |
+|---|---|
+| Business process analysis | Identifying growth and offboarding follow-up requirements |
+| Business rules | Defining status checks, date-based categories and missing-data handling |
+| Data integration | Matching employee IDs and consolidating module outputs |
+| Process automation | Building and integrating n8n workflows |
+| Reporting and visualization | Preparing email, Google Sheets and Lovable dashboard outputs |
+| Data quality and validation | Checking reporting consistency and preserving unknown statuses |
+| Collaboration | Coordinating module outputs across Team Synova |
+
+The project strengthened my practical understanding of translating business requirements into automation, JavaScript-based data processing, Supabase integration and AI-assisted business operations.
 
 ---
 
 ## ⚙️ Running the Prototype
 
-To reproduce the project:
+If the required exports, application access and schema are available, use these steps to configure a test instance:
 
 1. Access the synthetic employee lifecycle dataset.
 2. Download the relevant n8n workflow exports.
@@ -449,27 +416,6 @@ Complete reproduction requires the matching workflow exports, application access
 - Credentials, API keys and private database access must not be published.
 - Linked project resources may require permission from Team Synova.
 - Production implementation would require additional privacy, security, integration and reliability testing.
-
----
-
-## 🏆 Project Credits
-
-**Project:** Journey360 — Employee Lifecycle Workflows & HR Insights
-
-**Team:** Synova
-
-**Category:** Generative AI Hackathon
-
-**Team Members:**
-
-- Anitha Karanth
-- Anjali Yadavalli
-- Mohini Tandel
-- Aishwarya Sivan — Team Captain
-- Dr. Mrudul Wader
-- Chetana Singh
-
-Built collaboratively by Team Synova.
 
 ---
 
