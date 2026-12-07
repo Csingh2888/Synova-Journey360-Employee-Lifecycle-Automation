@@ -100,7 +100,7 @@ Identify employee growth and development activities that require HR or manager a
 
 Supports HR teams and managers in identifying employee development conversations and actions requiring follow-up.
 
-![Career Growth Workflow](screenshots/career-growth-workflow.png)
+![Career Growth Workflow](screenshots/Grow%20Workflow.png)
 
 [View Career Growth Workflow Files](https://drive.google.com/drive/folders/1GxORLPGFlKiVnKq8GZnkY5HmB0ycd3Z0)
 
@@ -135,7 +135,7 @@ Improve visibility into pending employee offboarding activities and support time
 
 Provides HR teams with a clearer view of pending offboarding responsibilities and supports coordination across departments.
 
-![Exit–Thrive Workflow](screenshots/exit-thrive-workflow.png)
+![Exit–Thrive Workflow](screenshots/Thrive%20Workflow.png)
 
 [View Exit–Thrive Workflow Files](https://drive.google.com/drive/folders/1GxORLPGFlKiVnKq8GZnkY5HmB0ycd3Z0)
 
@@ -174,7 +174,7 @@ Connect six employee lifecycle workflow modules and consolidate their findings i
 
 Provides centralized visibility into employee lifecycle findings while preserving the individual requirements of each workflow.
 
-![Combined Hero Workflow](screenshots/combined-hero-workflow.png)
+![Combined Hero Workflow](screenshots/Combined%20workflow.png)
 
 [View Combined Hero Workflow Files](https://drive.google.com/drive/folders/1GxORLPGFlKiVnKq8GZnkY5HmB0ycd3Z0)
 
@@ -187,6 +187,8 @@ Developed reporting outputs and a dashboard interface to present combined employ
 #### Google Sheets Output Master Sheet
 
 Provides a structured view of combined workflow findings.
+
+![Employee Lifecycle Data](screenshots/Employee%20Lifecycle%20Data.png)
 
 [View Output Master Sheet](https://docs.google.com/spreadsheets/d/1L6Q-QWCFhgtn_BgKGSOecCiXQlM1ZEe7oc40Z4fBKTg/edit?gid=1178429376#gid=1178429376)
 
@@ -213,7 +215,7 @@ The dashboard presents employee lifecycle information across seven stages.
 - Milestone progress
 - Consolidated workflow findings
 
-![Journey360 HR Dashboard](screenshots/journey360-dashboard.png)
+![HR Dashboard](screenshots/Lovable%20screenshot.png)
 
 [Open Journey360 Dashboard Preview](https://lovable.dev/preview/5TqpUmPABhtbcsymdXymkf9v157dIQiG)
 
